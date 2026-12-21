@@ -44,7 +44,7 @@ daemonset:
                   logs_path: "/var/log/containers/"
 
       output.elasticsearch:
-        hosts: ["http://{{ graylog }}:9200"]
+        hosts: ["{{ groups['graylog']|join(':9200\", \"')}}:9200"]
         username: "elastic"
         password: "{{ Logging_ES_PASSWORD }}"
         index: "eks-logs-%{+yyyy.MM.dd}"
