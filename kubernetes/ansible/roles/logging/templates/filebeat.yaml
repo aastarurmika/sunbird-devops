@@ -25,9 +25,10 @@ daemonset:
             - logs_path:
                 logs_path: "/var/log/containers/"
 
-      output.logstash:
-        hosts: ["{{ groups['graylog']|join(':5044\", \"')}}:5044"]
-        loadbalance: true
+      output.elasticsearch:
+        hosts: ["{{ groups['graylog']|join(':9200\", \"')}}:9200"]
+        username: "elastic"
+        password: "{{Logging_ES_PASSWORD}}"
   maxUnavailable: 1
   securityContext:
     runAsUser: 0
