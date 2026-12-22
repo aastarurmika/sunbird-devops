@@ -31,3 +31,4 @@ subsets:
       - port: 5044
         protocol: TCP
         name: beats
+{{- end }}
